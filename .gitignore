@@ -1,0 +1,11 @@
+node_modules
+dist
+.venv
+__pycache__
+*.pyc
+*.log
+.DS_Store
+# local database and secrets — never commit
+backend/sales_assistant.db*
+backend/.secret_key
+backend/.env

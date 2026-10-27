@@ -1,0 +1,31 @@
+{
+  "profile": {
+    "fullName": "John Smith",
+    "email": "john.smith@vodafone.com",
+    "phone": "+49 30 123456789",
+    "department": "SME Sales",
+    "territory": "Germany",
+    "timezone": "Europe/Berlin"
+  },
+  "notifications": {
+    "emailNotifications": true,
+    "pushNotifications": true,
+    "leadUpdates": true,
+    "aiInsightAlerts": true,
+    "weeklyReports": true,
+    "dailyDigest": false
+  },
+  "ai": {
+    "autoLeadEnrichment": true,
+    "confidenceThreshold": 70,
+    "maxInsightsPerLead": 5,
+    "preferredLanguage": "English",
+    "toneOfVoice": "Professional"
+  },
+  "data": {
+    "autoSync": true,
+    "retentionDays": 365,
+    "exportFormat": "JSON",
+    "backupFrequency": "Weekly"
+  }
+}

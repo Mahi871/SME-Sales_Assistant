@@ -1,0 +1,93 @@
+[
+  {
+    "id": "1",
+    "title": "EDEKA Patschull 6th Store Expansion",
+    "description": "Daniel Patschull is opening a 6th EDEKA store in 2025, creating perfect opportunity for comprehensive network infrastructure across all locations. High growth trajectory with 98 employees.",
+    "type": "expansion",
+    "leadId": "2",
+    "companyName": "Aktiv-Märkte Daniel Patschull e.K.",
+    "relevanceScore": 95,
+    "actionable": true,
+    "date": "2026-03-03T10:00:00Z",
+    "icon": "🏢",
+    "source": "Company Research"
+  },
+  {
+    "id": "2",
+    "title": "Award-Winning Healthcare Growth",
+    "description": "MARA NF won the KfW Award 2022 for their innovative care concept. With 50 multilingual staff providing home care, mobile connectivity solutions are critical for their continued success.",
+    "type": "digital_transformation",
+    "leadId": "1",
+    "companyName": "Ambulante Pflege MARA NF",
+    "relevanceScore": 92,
+    "actionable": true,
+    "date": "2026-03-03T10:00:00Z",
+    "icon": "🔄",
+    "source": "Industry Awards"
+  },
+  {
+    "id": "3",
+    "title": "Digital Dentistry Equipment Investment",
+    "description": "Zahnarztpraxis Lotze has invested heavily in modern digital dental equipment including CAD/CAM systems and digital imaging, requiring high-bandwidth secure connectivity and cloud storage.",
+    "type": "technology_adoption",
+    "leadId": "4",
+    "companyName": "Zahnarztpraxis Lotze",
+    "relevanceScore": 88,
+    "actionable": true,
+    "date": "2026-03-03T10:00:00Z",
+    "icon": "💡",
+    "source": "Practice Website"
+  },
+  {
+    "id": "4",
+    "title": "Multi-Service Retail Integration",
+    "description": "Anush GmbH operates diverse services including mobile repairs, money transfers, and bistro operations. Multiple payment and communication systems require integrated connectivity solutions.",
+    "type": "market_opportunity",
+    "leadId": "3",
+    "companyName": "Anush GmbH",
+    "relevanceScore": 85,
+    "actionable": true,
+    "date": "2026-03-03T10:00:00Z",
+    "icon": "📈",
+    "source": "Business Model Analysis"
+  },
+  {
+    "id": "5",
+    "title": "High-Profile Client Projects",
+    "description": "Reckert GmbH serves prestigious clients including BNP Paribas and trivago. Their Germany-wide project delivery creates strong demand for reliable communication and collaboration tools.",
+    "type": "market_opportunity",
+    "leadId": "5",
+    "companyName": "Reckert GmbH & Co. KG",
+    "relevanceScore": 80,
+    "actionable": true,
+    "date": "2026-03-03T10:00:00Z",
+    "icon": "📈",
+    "source": "Client Portfolio Analysis"
+  },
+  {
+    "id": "6",
+    "title": "Historic Textile Company Modernization",
+    "description": "Leco-Werke, operating since 1900, focuses on technical textiles with international operations. Digital transformation opportunities exist for supply chain and international communication.",
+    "type": "digital_transformation",
+    "leadId": "6",
+    "companyName": "Leco-Werke Lechtreck GmbH & Co. KG",
+    "relevanceScore": 78,
+    "actionable": true,
+    "date": "2026-03-03T10:00:00Z",
+    "icon": "🔄",
+    "source": "Company History Research"
+  },
+  {
+    "id": "7",
+    "title": "German SME Digital Transformation Wave",
+    "description": "German SMEs are accelerating digitalization post-2024, creating significant opportunities for business connectivity and communication solutions across retail, healthcare, and manufacturing sectors.",
+    "type": "market_opportunity",
+    "leadId": null,
+    "companyName": "Market-wide",
+    "relevanceScore": 75,
+    "actionable": true,
+    "date": "2026-03-03T10:00:00Z",
+    "icon": "📈",
+    "source": "Market Research"
+  }
+]

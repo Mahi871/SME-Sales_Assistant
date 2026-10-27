@@ -1,0 +1,111 @@
+[
+  {
+    "id": "ds-1",
+    "name": "Salesforce CRM",
+    "icon": "building",
+    "status": "connected",
+    "type": "CRM",
+    "description": "Primary CRM system with lead and opportunity data",
+    "quality": 95,
+    "records": 15420,
+    "frequency": "Hourly",
+    "dataTypes": [
+      "Leads",
+      "Contacts",
+      "Opportunities",
+      "Accounts"
+    ],
+    "enabled": true,
+    "lastSync": "2026-10-26T05:00:00Z"
+  },
+  {
+    "id": "ds-2",
+    "name": "LinkedIn Sales Navigator",
+    "icon": "globe",
+    "status": "connected",
+    "type": "Third-Party",
+    "description": "Professional network data and sales intelligence",
+    "quality": 88,
+    "records": 8350,
+    "frequency": "Daily",
+    "dataTypes": [
+      "Professional Profiles",
+      "Company Data",
+      "Engagement"
+    ],
+    "enabled": true,
+    "lastSync": "2026-10-25T23:00:00Z"
+  },
+  {
+    "id": "ds-3",
+    "name": "HubSpot Marketing",
+    "icon": "building",
+    "status": "syncing",
+    "type": "CRM",
+    "description": "Marketing automation and lead scoring data",
+    "quality": 92,
+    "records": 12100,
+    "frequency": "Realtime",
+    "dataTypes": [
+      "Email Campaigns",
+      "Lead Scoring",
+      "Web Analytics"
+    ],
+    "enabled": true,
+    "lastSync": "2026-10-26T06:40:00Z"
+  },
+  {
+    "id": "ds-4",
+    "name": "Internal Lead Database",
+    "icon": "database",
+    "status": "connected",
+    "type": "Database",
+    "description": "Internal database with enriched lead information",
+    "quality": 98,
+    "records": 25600,
+    "frequency": "Realtime",
+    "dataTypes": [
+      "Lead Enrichment",
+      "Propensity Scores",
+      "Firmographics",
+      "Intent Signals"
+    ],
+    "enabled": true,
+    "lastSync": "2026-10-26T06:44:00Z"
+  },
+  {
+    "id": "ds-5",
+    "name": "Dun & Bradstreet",
+    "icon": "globe",
+    "status": "error",
+    "type": "Third-Party",
+    "description": "Business intelligence and company data",
+    "quality": 0,
+    "records": 0,
+    "frequency": "Weekly",
+    "dataTypes": [
+      "Company Financials",
+      "Business Intelligence",
+      "Credit Ratings"
+    ],
+    "enabled": false,
+    "lastSync": "2026-10-12T02:00:00Z"
+  },
+  {
+    "id": "ds-6",
+    "name": "Excel Lead Import",
+    "icon": "download",
+    "status": "disconnected",
+    "type": "File",
+    "description": "Imported lead data from Excel files",
+    "quality": 75,
+    "records": 450,
+    "frequency": "Daily",
+    "dataTypes": [
+      "Basic Lead Info",
+      "Contact Details"
+    ],
+    "enabled": false,
+    "lastSync": "2026-10-01T09:00:00Z"
+  }
+]

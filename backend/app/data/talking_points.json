@@ -1,0 +1,80 @@
+[
+  {
+    "id": "1",
+    "leadId": "1",
+    "type": "linkedin",
+    "title": "Ambulante Pflege MARA NF - LinkedIn Outreach",
+    "companyName": "Ambulante Pflege MARA NF",
+    "contactName": "Ambulante Pflege MARA NF",
+    "createdAt": "2026-10-14T09:00:00Z",
+    "content": "Strategic Infrastructure Enhancement Opportunity | Ambulante Pflege MARA NF\n\nDear [Name],\n\nCongratulations on MARA NF's continued growth and the recognition of your innovative care concept. Many home-care providers we work with are equipping field staff with secure mobile devices and connectivity so visits, documentation and scheduling stay in sync.\n\nWould you be open to a short conversation about how Vodafone Business supports care providers like yours?\n\nBest regards,\n[Your Name]",
+    "used": false
+  },
+  {
+    "id": "2",
+    "leadId": "1",
+    "type": "call_script",
+    "title": "Ambulante Pflege MARA NF - Call Script",
+    "companyName": "Ambulante Pflege MARA NF",
+    "contactName": "Ambulante Pflege MARA NF",
+    "createdAt": "2026-10-14T09:00:00Z",
+    "content": "PROFESSIONAL CONSULTATION CALL FRAMEWORK\n\nOpening & Credibility Establishment:\n\"Hi [Name], this is [Your Name] from Vodafone Business. I work with healthcare providers in Schleswig-Holstein on mobile connectivity.\"\n\nDiscovery Questions:\n• How do your care teams document visits today?\n• Where does poor coverage slow your staff down?\n\nValue Proposition:\nBusiness mobile plans with priority coverage, device management and secure access to care software.\n\nClose:\n\"Would a 20-minute session next week to review your current setup be useful?\"",
+    "used": false
+  },
+  {
+    "id": "3",
+    "leadId": "1",
+    "type": "email",
+    "title": "Ambulante Pflege MARA NF - Email Outreach",
+    "companyName": "Ambulante Pflege MARA NF",
+    "contactName": "Ambulante Pflege MARA NF",
+    "createdAt": "2026-10-14T09:00:00Z",
+    "content": "Subject: Strategic Infrastructure Enhancement Opportunity for Ambulante Pflege MARA NF | Vodafone Enterprise Solutions\n\nDear [Name],\n\nAs MARA NF continues to grow its multilingual home-care service, reliable mobile connectivity for every field visit becomes essential. Vodafone Business supports care providers with secure business mobile, device management and cloud services.\n\nI'd welcome 15 minutes to share how this could support your team.\n\nKind regards,\n[Your Name]\nVodafone Enterprise Solutions",
+    "used": false
+  },
+  {
+    "id": "4",
+    "leadId": "1",
+    "type": "call_script",
+    "title": "Healthcare IT Solutions for MARA NF",
+    "companyName": "Ambulante Pflege MARA NF",
+    "contactName": "Bozena Jäger",
+    "createdAt": "2026-03-03T09:00:00Z",
+    "content": "Opening: Hi Bozena, this is Sarah from Vodafone. Congratulations on winning the KfW Award! I understand MARA NF provides multilingual home care services across North Frisia, and I'd love to understand how your team stays connected between visits.\n\nDiscovery: How do your nurses access patient schedules on the road today?\n\nValue: Our business mobile and device management bundle keeps staff connected and patient data secure.\n\nClose: Could we schedule 20 minutes this week to walk through options?",
+    "used": false
+  },
+  {
+    "id": "5",
+    "leadId": "2",
+    "type": "email",
+    "title": "Multi-Store Connectivity for EDEKA Patschull",
+    "companyName": "Aktiv-Märkte Daniel Patschull e.K.",
+    "contactName": "Daniel Patschull",
+    "createdAt": "2026-03-03T09:00:00Z",
+    "content": "Subject: Reliable Network Solutions for Your Growing EDEKA Chain\n\nHi Daniel,\n\nCongratulations on the upcoming opening of your sixth EDEKA store. As your footprint grows, consistent connectivity for POS, inventory and guest Wi-Fi across every location becomes critical.\n\nVodafone Business can deliver a single managed network across all six stores with central monitoring and one point of contact.\n\nWould you have 15 minutes next week?\n\nBest regards,\n[Your Name]",
+    "used": true
+  },
+  {
+    "id": "6",
+    "leadId": "5",
+    "type": "email",
+    "title": "Custom Project Solutions for Reckert GmbH",
+    "companyName": "Reckert GmbH & Co. KG",
+    "contactName": "Lutz Reckert",
+    "createdAt": "2026-03-03T09:00:00Z",
+    "content": "Subject: Streamline Your High-Profile Projects with Reliable Connectivity\n\nHi Lutz,\n\nDelivering projects for clients like BNP Paribas and trivago across Germany demands collaboration tools that simply work, wherever your teams are.\n\nVodafone Unified Communications combines business mobile, video conferencing and secure remote access in one managed package.\n\nCould we set up a short call to explore this?\n\nKind regards,\n[Your Name]",
+    "used": true,
+    "rating": 3
+  },
+  {
+    "id": "7",
+    "leadId": "4",
+    "type": "call_script",
+    "title": "Digital Dentistry Solutions for Zahnarztpraxis Lotze",
+    "companyName": "Zahnarztpraxis Lotze",
+    "contactName": "Dr. Gabriele Seltitz",
+    "createdAt": "2026-03-03T09:00:00Z",
+    "content": "Opening: Hi Dr. Seltitz, this is Marcus from Vodafone. I understand your practice uses modern digital equipment and offers specialized services. Discovery: How are you currently storing and sharing CAD/CAM and imaging files?\n\nValue: Secure high-bandwidth fibre and cloud backup built for medical practices.\n\nClose: Would a short on-site review next week be helpful?",
+    "used": false
+  }
+]
