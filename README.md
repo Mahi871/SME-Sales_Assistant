@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Vodafone SME Sales Assistant — Replica (React + JavaScript, Python backend)
 
 A screen-by-screen replica of the Sales Assistant web app (reference: `salesadvisor.zinger.ai`).
@@ -194,3 +195,7 @@ sales-assistant-py/
 - **Port already in use:** close the old terminal window running the app.
 - **Signed out unexpectedly:** sessions last 8 hours (`TOKEN_HOURS`); sign in again.
 - **Forgot the demo password:** stop the backend, delete `backend/sales_assistant.db`, start again (this also resets all data).
+=======
+# SME-Sales_Assistant
+sme sales assitant
+>>>>>>> origin/main
