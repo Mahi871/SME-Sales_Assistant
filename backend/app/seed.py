@@ -6,11 +6,11 @@ import json
 from datetime import datetime
 from pathlib import Path
 
-from sqlalchemy import select
+from sqlalchemy import select, text
 from sqlalchemy.orm import Session
 
 from .config import SEED_DEMO_USER
-from .database import Base, SessionLocal, engine
+from .database import IS_SQLITE, Base, SessionLocal, engine
 from .models import DataSource, Insight, Lead, Opportunity, TalkingPoint, User, UserSettings
 from .opportunities import generate_opportunities
 from .security import hash_password
@@ -71,7 +71,21 @@ def seed(db: Session) -> None:
         db.commit()
 
 
+# Any constant: identifies this app's "initialising" lock in PostgreSQL.
+_INIT_LOCK = 7245_0113
+
+
 def init_db() -> None:
-    Base.metadata.create_all(engine)
-    with SessionLocal() as db:
-        seed(db)
+    if IS_SQLITE:
+        Base.metadata.create_all(engine)
+        with SessionLocal() as db:
+            seed(db)
+        return
+    # On Vercel several function instances can start at the same moment. A transaction-level
+    # advisory lock makes them take turns, so tables are created and sample data is loaded
+    # exactly once. It is released automatically at commit (safe behind a PgBouncer pooler).
+    with engine.begin() as conn:
+        conn.execute(text("SELECT pg_advisory_xact_lock(:key)"), {"key": _INIT_LOCK})
+        Base.metadata.create_all(conn)
+        with Session(bind=conn, join_transaction_mode="create_savepoint") as db:
+            seed(db)

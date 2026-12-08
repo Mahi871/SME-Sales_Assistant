@@ -1,7 +1,9 @@
 """
 Vodafone SME Sales Assistant — backend (FastAPI + SQLAlchemy).
 
-Run:  python -m uvicorn app.main:app --reload --port 5000
+Local:   cd backend && python -m uvicorn app.main:app --reload --port 5000
+Vercel:  loaded as `backend.app.main:app` (see pyproject.toml / vercel.json).
+         The same app also serves the built React site from frontend/dist.
 """
 import logging
 from contextlib import asynccontextmanager
@@ -13,6 +15,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
+from .config import ON_VERCEL
 from .routers import api, auth
 from .seed import init_db
 
@@ -27,13 +30,16 @@ async def lifespan(_: FastAPI):
 
 app = FastAPI(title="Sales Assistant API", version="2.0.0", lifespan=lifespan)
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
-    allow_credentials=True,  # the login cookie
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+if not ON_VERCEL:
+    # Local development only: lets the Vite dev server call the API directly.
+    # On Vercel the site and the API share one domain, so no CORS is needed.
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+        allow_credentials=True,  # the login cookie
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
 
 
 # The frontend reads `message` from error responses.

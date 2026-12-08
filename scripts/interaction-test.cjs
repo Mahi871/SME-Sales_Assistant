@@ -31,7 +31,7 @@ const expectText = async (page, text, timeout = 4000) => page.getByText(text, { 
   // ---------------- Authentication ----------------
   await check("signed-out visitor sees the login screen", async () => {
     await page.goto(BASE + "/leads");
-    await expectText(page, "Welcome back");
+    await expectText(page, "Enter your email and password to continue");
   });
   await check("API refuses requests without a session (401)", async () => {
     const r = await api("GET", "/api/leads");
@@ -62,7 +62,7 @@ const expectText = async (page, text, timeout = 4000) => page.getByText(text, { 
   });
   await check("register a new user, see their profile, sign out", async () => {
     await page.click("[data-testid=button-logout]");
-    await expectText(page, "Welcome back");
+    await expectText(page, "Enter your email and password to continue");
     await page.goto(BASE + "/register");
     await page.fill("#fullName", "Priya Sharma");
     await page.fill("#reg-email", "priya@example.com");

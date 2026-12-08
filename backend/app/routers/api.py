@@ -8,7 +8,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from ..ai import lead_assistant, workflow_assistant
-from ..database import SessionLocal, get_db
+from ..database import get_db
 from ..models import ChatMessage, DataSource, Insight, Lead, Opportunity, TalkingPoint, User, utcnow
 from ..security import current_user
 from .auth import update_profile
@@ -166,6 +166,7 @@ def assistant_workflow(body: dict = Body(default={}), db: Session = Depends(get_
 # ---- Data sources -------------------------------------------------------
 @router.get("/data-sources")
 def list_data_sources(db: Session = Depends(get_db)):
+    _settle_syncs(db)
     return _all(db, DataSource, DataSource.id)
 
 
@@ -177,25 +178,38 @@ def update_data_source(ds_id: str, body: dict = Body(...), db: Session = Depends
     return ds.to_dict()
 
 
-async def _finish_sync(ds_id: str) -> None:
-    await asyncio.sleep(2.5)
-    with SessionLocal() as db:
-        ds = db.get(DataSource, ds_id)
-        if ds and ds.status == "syncing":
+SYNC_SECONDS = 2.5  # how long a simulated sync takes
+
+
+def _settle_syncs(db: Session) -> None:
+    """Finish simulated syncs whose time is up.
+
+    Done on read instead of with a background task: serverless functions (Vercel) may
+    stop as soon as a response is sent, so a timer started after it would never fire.
+    A sync started with the Sync button stamps last_sync with its start time.
+    Seeded rows that are "syncing" with an old timestamp are left as they are.
+    """
+    now = datetime.now(timezone.utc)
+    changed = False
+    for ds in db.scalars(select(DataSource).where(DataSource.status == "syncing")):
+        started = ds.last_sync if ds.last_sync.tzinfo else ds.last_sync.replace(tzinfo=timezone.utc)
+        if SYNC_SECONDS <= (now - started).total_seconds() <= 3600:
             ds.status = "connected"
-            ds.last_sync = utcnow()
-            db.commit()
+            ds.last_sync = now
+            changed = True
+    if changed:
+        db.commit()
 
 
 @router.post("/data-sources/{ds_id}/sync")
-async def sync_data_source(ds_id: str, db: Session = Depends(get_db)):
-    # SIMULATED sync: flips status to syncing, then back to connected after 2.5 s.
+def sync_data_source(ds_id: str, db: Session = Depends(get_db)):
+    # SIMULATED sync: shows "syncing", then "connected" about 2.5 s later.
     ds = _get(db, DataSource, ds_id)
     if not ds.enabled or ds.status in ("error", "disconnected"):
         raise HTTPException(409, f"{ds.name} is not connected")
     ds.status = "syncing"
+    ds.last_sync = utcnow()  # start time; _settle_syncs completes it
     db.commit()
-    asyncio.create_task(_finish_sync(ds_id))
     return ds.to_dict()
 
 

@@ -1,0 +1,11 @@
+# Not uploaded when deploying with the Vercel CLI
+node_modules
+frontend/dist
+.venv
+backend/.venv
+__pycache__
+*.pyc
+backend/sales_assistant.db*
+backend/.secret_key
+backend/.env
+docs/screenshots

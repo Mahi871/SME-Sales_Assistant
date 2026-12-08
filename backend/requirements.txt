@@ -3,5 +3,5 @@ uvicorn[standard]>=0.29
 sqlalchemy>=2.0
 bcrypt>=4.1
 pyjwt>=2.8
-# PostgreSQL driver — only needed when DATABASE_URL points to PostgreSQL:
-# psycopg[binary]>=3.1
+# PostgreSQL driver — needed when DATABASE_URL points to PostgreSQL (always on Vercel)
+psycopg[binary]>=3.1

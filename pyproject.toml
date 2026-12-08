@@ -1,0 +1,18 @@
+# Used by Vercel to deploy the whole app (React site + FastAPI API) as one project.
+# Local development still uses backend/requirements.txt — see README.
+
+[project]
+name = "sales-assistant"
+version = "2.0.0"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.110",
+    "sqlalchemy>=2.0",
+    "bcrypt>=4.1",
+    "pyjwt>=2.8",
+    "psycopg[binary]>=3.1",
+]
+
+[tool.vercel]
+# The FastAPI instance Vercel runs: `app` in backend/app/main.py
+entrypoint = "backend.app.main:app"

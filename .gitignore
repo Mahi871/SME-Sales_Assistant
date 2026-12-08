@@ -9,3 +9,6 @@ __pycache__
 backend/sales_assistant.db*
 backend/.secret_key
 backend/.env
+
+# Vercel CLI link folder
+.vercel
