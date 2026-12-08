@@ -3,6 +3,7 @@ Vodafone SME Sales Assistant — backend (FastAPI + SQLAlchemy).
 
 Run:  python -m uvicorn app.main:app --reload --port 5000
 """
+import logging
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -14,6 +15,8 @@ from fastapi.staticfiles import StaticFiles
 
 from .routers import api, auth
 from .seed import init_db
+
+logger = logging.getLogger("sales_assistant")
 
 
 @asynccontextmanager
@@ -39,9 +42,22 @@ async def http_error(_: Request, exc: HTTPException):
     return JSONResponse(status_code=exc.status_code, content={"message": exc.detail})
 
 
+@app.exception_handler(Exception)
+async def unexpected_error(_: Request, exc: Exception):
+    # Log the details on the server; never send internals to the browser.
+    logger.exception("Unhandled error", exc_info=exc)
+    return JSONResponse(status_code=500, content={"message": "Something went wrong on our side. Please try again in a moment."})
+
+
 @app.exception_handler(RequestValidationError)
 async def validation_error(_: Request, exc: RequestValidationError):
     return JSONResponse(status_code=422, content={"message": "Invalid request", "errors": exc.errors()})
+
+
+@app.get("/api/health", tags=["health"])
+def health():
+    """Public: lets the login page check the backend is up."""
+    return {"status": "ok"}
 
 
 app.include_router(auth.router)

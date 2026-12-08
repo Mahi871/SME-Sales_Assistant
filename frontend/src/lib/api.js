@@ -4,17 +4,33 @@ export const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 30_000, refetchOnWindowFocus: false, retry: false } },
 });
 
+// Plain-language messages for failures that carry no message of their own.
+const FALLBACK = {
+  network: "Unable to reach the server. Please check that it is running and try again.",
+  server: "Something went wrong on our side. Please try again in a moment.",
+};
+
 export async function request(method, url, body) {
-  const res = await fetch(url, {
-    method,
-    headers: body ? { "Content-Type": "application/json" } : undefined,
-    body: body ? JSON.stringify(body) : undefined,
-  });
+  let res;
+  try {
+    res = await fetch(url, {
+      method,
+      headers: body ? { "Content-Type": "application/json" } : undefined,
+      body: body ? JSON.stringify(body) : undefined,
+    });
+  } catch {
+    const err = new Error(FALLBACK.network);
+    err.status = 0;
+    throw err;
+  }
   const data = await res.json().catch(() => ({}));
   // Session missing or expired → drop the signed-in user so the login screen shows.
   if (res.status === 401 && !url.startsWith("/api/auth/")) queryClient.setQueryData(ME_KEY, null);
   if (!res.ok) {
-    const err = new Error(data.message ?? res.statusText);
+    let message = typeof data.message === "string" ? data.message : "";
+    if (data.code === "BACKEND_OFFLINE") message = FALLBACK.network;
+    if (!message) message = res.status >= 500 ? FALLBACK.server : "Request failed. Please try again.";
+    const err = new Error(message);
     err.status = res.status;
     throw err;
   }

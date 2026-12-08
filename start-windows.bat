@@ -1,27 +1,15 @@
 @echo off
-REM Starts the Python backend and the React frontend in two windows (Windows).
-REM First run installs everything automatically.
+REM One-click start (Windows): installs what is missing, starts the Python backend
+REM and the React frontend together, then opens the browser. Close this window to stop.
+cd /d "%~dp0frontend"
 
-cd /d "%~dp0"
+where node >nul 2>nul || (echo Node.js is not installed. Get it from https://nodejs.org & pause & exit /b 1)
 
-if not exist backend\.venv (
-  echo Creating Python virtual environment...
-  python -m venv backend\.venv
-)
-echo Checking Python packages...
-backend\.venv\Scripts\python -m pip install -q -r backend\requirements.txt
-
-if not exist frontend\node_modules (
-  echo Installing frontend packages...
-  cd frontend
-  call npm install
-  cd ..
+if not exist node_modules (
+  echo Installing frontend packages - first run only...
+  call npm install || (pause & exit /b 1)
 )
 
-start "Sales Assistant - Backend (Python)" cmd /k "cd /d %~dp0backend && .venv\Scripts\python -m uvicorn app.main:app --reload --port 5000"
-start "Sales Assistant - Frontend (React)" cmd /k "cd /d %~dp0frontend && npm run dev"
-
-echo.
-echo Opening http://localhost:5173 in a few seconds...
-timeout /t 6 >nul
-start http://localhost:5173
+start "" cmd /c "timeout /t 12 >nul & start http://localhost:5173"
+call npm run dev
+pause
