@@ -57,24 +57,28 @@ export const useMe = () =>
     staleTime: Infinity,
   });
 
+function updateSessionCache(user) {
+  queryClient.removeQueries({
+    predicate: (query) => query.queryKey[0] !== ME_KEY[0],
+  });
+  queryClient.setQueryData(ME_KEY, user);
+}
+
 export async function login(email, password) {
   const user = await request("POST", "/api/auth/login", { email, password });
-  queryClient.clear();
-  queryClient.setQueryData(ME_KEY, user);
+  updateSessionCache(user);
   return user;
 }
 
 export async function register(form) {
   const user = await request("POST", "/api/auth/register", form);
-  queryClient.clear();
-  queryClient.setQueryData(ME_KEY, user);
+  updateSessionCache(user);
   return user;
 }
 
 export async function logout() {
   await request("POST", "/api/auth/logout").catch(() => {});
-  queryClient.clear();
-  queryClient.setQueryData(ME_KEY, null);
+  updateSessionCache(null);
 }
 
 export const useLeads = () => useQuery({ queryKey: ["/api/leads"], queryFn: get("/api/leads") });
