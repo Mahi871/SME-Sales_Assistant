@@ -1,4 +1,4 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "if [ -d frontend ]; then cd frontend; fi; npm ci && npm run build && rm -rf node_modules"
+  "buildCommand": "npm ci --prefix frontend && npm run build --prefix frontend && rm -rf frontend/node_modules"
 }
